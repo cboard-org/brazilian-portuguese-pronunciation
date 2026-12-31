@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f8f8" />
+    <script>
+      const systemDark = matchMedia("(prefers-color-scheme: dark)");
+      let themePreference;
+      try {
+        themePreference = localStorage.getItem("cboard-listen-theme");
+      } catch {}
+      function applyTheme() {
+        const dark = themePreference
+          ? themePreference === "dark"
+          : systemDark.matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.querySelector('meta[name="theme-color"]').content = dark
+          ? "#10191e"
+          : "#f5f8f8";
+        const toggle = document.getElementById("theme");
+        if (toggle) toggle.setAttribute("aria-pressed", String(dark));
+      }
+      applyTheme();
+      systemDark.addEventListener("change", applyTheme);
+    </script>
+    <title>Pronúncia em português · Cboard</title>
+    <link rel="stylesheet" href="review.css?v=pt-BR-21d571b938d7" />
+    <script defer src="catalog.js"></script>
+    <script defer src="keys.js"></script>
+    <script defer src="pictures.js"></script>
+    <script defer src="app.js?v=pt-BR-21d571b938d7"></script>
+  </head>
+  <body>
+    <header>
+      <a
+        class="brand"
+        href="https://github.com/cboard-org/brazilian-portuguese-pronunciation#credits"
+        target="_blank"
+        rel="noopener"
+        aria-label="Créditos e licenças das imagens"
+        title="Artwork credits and licenses"
+      ></a>
+      <span class="title">Pronúncia em português</span>
+      <button id="theme" aria-label="Modo escuro" title="Modo escuro">
+        <i data-icon="moon"></i><i data-icon="sun"></i>
+      </button>
+      <button
+        id="audioSettings"
+        data-icon="speaker"
+        aria-label="Ajustes de voz"
+        aria-haspopup="dialog"
+      >
+        <span id="voiceName">Voz</span>
+      </button>
+      <button
+        id="export"
+        data-icon="export"
+        title="Baixar avaliações em JSON"
+        disabled
+      >
+        Exportar
+      </button>
+    </header>
+    <main>
+      <nav aria-label="Navegação">
+        <div class="setPicker">
+          <span aria-hidden="true" id="listName"></span
+          ><i aria-hidden="true" data-icon="down"></i>
+          <select id="setPicker" aria-label="Escolher série"></select>
+        </div>
+        <progress
+          id="progress"
+          aria-label="Itens avaliados"
+          max="50"
+          value="0"
+        ></progress>
+        <span id="progressText"></span>
+        <button id="prev" data-icon="left" aria-label="Anterior"></button>
+        <button
+          id="next"
+          data-icon="right"
+          aria-label="Pular"
+          title="Pular"
+        ></button>
+      </nav>
+      <section id="work" aria-label="Comparar pronúncias">
+        <div class="meaning">
+          <div id="art" aria-hidden="true"></div>
+          <div id="details" aria-live="polite" aria-atomic="true">
+            <h1 lang="en" id="en"></h1>
+            <p id="cue"></p>
+          </div>
+        </div>
+        <div class="player">
+          <button class="primary" id="both">
+            <i data-icon="play"></i>Ouvir as duas
+          </button>
+        </div>
+        <div
+          id="pair"
+          role="group"
+          aria-label="Escolha a melhor pronúncia"
+          aria-describedby="rule"
+        >
+          <div class="reading">
+            <button id="a" class="listen">
+              <span class="caption"><i data-icon="speaker"></i>Atual</span
+              ><strong id="before" lang="pt-BR"></strong>
+            </button>
+            <button id="chooseA" class="vote" aria-keyshortcuts="1">
+              Escolher atual<kbd aria-hidden="true">1</kbd>
+            </button>
+          </div>
+          <div class="reading" id="marked">
+            <button id="b" class="listen">
+              <span class="caption"><i data-icon="speaker"></i>Teste</span
+              ><strong id="after" lang="pt-BR"></strong>
+            </button>
+            <button id="chooseB" class="vote" aria-keyshortcuts="2">
+              Escolher teste<kbd aria-hidden="true">2</kbd>
+            </button>
+          </div>
+        </div>
+        <div class="secondary">
+          <span id="rule" class="sr">Ouça as duas primeiro.</span
+          ><button class="alt" id="same">Soam iguais</button
+          ><button class="alt" id="flag">Nenhuma serve</button>
+        </div>
+        <div id="feedback">
+          <span id="msg" role="status"></span
+          ><button id="undo" data-icon="undo" hidden>Desfazer</button>
+        </div>
+        <span class="sr" id="announcer" role="status"></span>
+      </section>
+      <section id="complete" hidden>
+        <i data-icon="check"></i>
+        <h1 id="headline">Série concluída</h1>
+        <p id="summary"></p>
+        <button id="download" class="primary" data-icon="export">
+          Exportar avaliação
+        </button>
+        <button id="continue">Continuar</button
+        ><button id="undoLast" data-icon="undo">Desfazer escolha</button>
+      </section>
+      <p id="storage" class="warn" hidden role="alert"></p>
+    </main>
+    <dialog id="settings" aria-labelledby="speechHeading">
+      <div class="heading">
+        <h2 id="speechHeading">Reprodução</h2>
+        <button data-close aria-label="Fechar" data-icon="close"></button>
+      </div>
+      <div id="voiceSelect">
+        <label for="voice">Voz</label
+        ><select id="voice"></select>
+      </div>
+      <p class="warn" id="warning" hidden>
+        Instale uma voz em português do Brasil e reinicie o navegador.
+      </p>
+      <div id="voiceCheck" hidden>
+        <p>Teste a voz do Android. Ela pode usar um serviço online.</p>
+        <button class="link" id="testSpeech" data-icon="play">
+          Testar voz · Olá
+        </button>
+        <p id="testResult" role="status"></p>
+        <button class="link" id="useSpeech" hidden>
+          Sim, ouvi em português
+        </button>
+      </div>
+      <div id="playbackOptions">
+        <label for="speed">Velocidade</label
+        ><select id="speed">
+          <option value="1">Normal</option>
+          <option value=".8">Devagar</option>
+          <option value=".65">Mais devagar</option>
+        </select>
+        <p class="sub">
+          As avaliações ficam neste navegador, separadas por voz e velocidade.
+          Vozes online podem enviar o texto a um serviço de fala.
+        </p>
+        <label class="switch"
+          ><input type="checkbox" id="auto" />Ouvir o próximo par
+          automaticamente</label
+        >
+        <button class="primary" data-close>Pronto</button>
+      </div>
+    </dialog>
+    <noscript>Ative o JavaScript para ouvir os exemplos.</noscript>
+  </body>
+</html>

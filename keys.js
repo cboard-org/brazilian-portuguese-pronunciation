@@ -1,0 +1,16 @@
+const symbolKeys = {
+  1886: "symbol.foodKitchenItems.spoon",
+  31: "cboard.symbol.imThirsty",
+  2780: "symbol.peopleProfession.itAssistant",
+  1830: "symbol.foodKitchenItems.cakeTin",
+  1555: "symbol.electricalMedia.wii",
+  36: "cboard.symbol.iWant",
+  1680: "symbol.foodFeedingAndEating.adaptedSpoon",
+  1892: "symbol.foodKitchenItems.teaSpoon",
+  709: "symbol.communicationAid.communicationAidTechspeak",
+  1712: "symbol.foodFeedingAndEating.thirsty",
+  1902: "symbol.foodKitchenItems.woodenSpoon",
+  1556: "symbol.electricalMedia.wiiFit",
+  1683: "symbol.foodFeedingAndEating.coatedSpoon",
+  34: "cboard.symbol.iSaw",
+};
