@@ -2,7 +2,7 @@
 
 [Open the listening page](https://cboard-org.github.io/brazilian-portuguese-pronunciation/) · [Cboard source text](https://github.com/cboard-org/cboard/pull/2901)
 
-15 comparisons for native speakers. Each picture and hint identifies what the speaker means. The first button uses the Cboard text. The second tries a way to guide a speech engine. Some test spellings are intentionally nonstandard and are for speech only.
+13 comparisons for native speakers. Each picture and hint identifies what the speaker means. The first button uses the Cboard text. The second tries a way to guide a speech engine. Some test spellings are intentionally nonstandard and are for speech only.
 
 ## Português do Brasil
 

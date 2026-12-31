@@ -42,7 +42,83 @@ const verdict = {
   same: "Soam iguais",
   flag: "Nenhuma serve",
 };
-const index = new Map(items.map((x) => [x.id, x]));
+// Retain the original keys for previously saved votes without replaying duplicate tests.
+const previous = [
+  {
+    id: "31",
+    a: "Estou com sede",
+    b: "Estou com sêde",
+    en: "I’m thirsty",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+  },
+  {
+    id: "p36-1886",
+    a: "Eu quero colher",
+    b: "Eu quero colhér",
+    en: "I want a spoon",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+    parts: ["36", "1886"],
+  },
+  {
+    id: "1680",
+    a: "colher adaptada",
+    b: "colhér adaptada",
+    en: "adapted spoon",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+  },
+  {
+    id: "1892",
+    a: "colher de chá",
+    b: "colhér de chá",
+    en: "teaspoon",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+  },
+  {
+    id: "1712",
+    a: "com sede",
+    b: "com sêde",
+    en: "thirsty",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+  },
+  {
+    id: "1902",
+    a: "colher de pau",
+    b: "colhér de pau",
+    en: "wooden spoon",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+  },
+  {
+    id: "1556",
+    a: "Wii Fit",
+    b: "uí fíte",
+    en: "Wii Fit",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+  },
+  {
+    id: "1683",
+    a: "colher revestida",
+    b: "colhér revestida",
+    en: "coated spoon",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+  },
+  {
+    id: "p36-1902",
+    a: "Eu quero colher de pau",
+    b: "Eu quero colhér de pau",
+    en: "I want a wooden spoon",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+    parts: ["36", "1902"],
+  },
+  {
+    id: "p34-1830",
+    a: "Eu vi forma de bolo",
+    b: "Eu vi fôrma de bolo",
+    en: "I saw a cake tin",
+    src: "13adfcfa6b5c4b6a02c879d67bb55e71f230d2d1",
+    parts: ["34", "1830"],
+  },
+];
+const index = new Map([...items, ...previous].map((x) => [x.id, x]));
 const priorities = items.slice(0, 50),
   sets = [priorities];
 for (let i = 50; i < items.length; i += 50) sets.push(items.slice(i, i + 50));
